@@ -1,0 +1,2113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anxiety Series – Final Scripts</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080b10;
+        --card: #111520;
+        --card2: #161c28;
+        --border: #1e2535;
+        --border-bright: #2e3a50;
+        --gold: #f5c842;
+        --gold2: #e8b830;
+        --gold-bg: #1a1600;
+        --rose: #f06080;
+        --rose-bg: #1a0810;
+        --teal: #3dd6c0;
+        --teal-bg: #041814;
+        --sky: #5ba8f5;
+        --sky-bg: #050e1a;
+        --green: #3ecf72;
+        --green-bg: #041208;
+        --purple: #b07af5;
+        --purple-bg: #0e0818;
+        --pink: #f07ab0;
+        --pink-bg: #1a0812;
+        --indigo: #8098f5;
+        --indigo-bg: #080c1a;
+        --text: #dde4f0;
+        --muted: #5a6478;
+        --soft: #8898b8;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Outfit", sans-serif;
+        font-weight: 400;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+      .blob1 {
+        position: fixed;
+        width: 600px;
+        height: 600px;
+        top: -200px;
+        right: -150px;
+        background: radial-gradient(
+          ellipse,
+          rgba(245, 200, 66, 0.05) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+      .blob2 {
+        position: fixed;
+        width: 500px;
+        height: 500px;
+        bottom: 0;
+        left: -150px;
+        background: radial-gradient(
+          ellipse,
+          rgba(61, 214, 192, 0.04) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 52px 20px 100px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* HEADER */
+      .hdr {
+        margin-bottom: 44px;
+        animation: up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .ey-line {
+        height: 1px;
+        width: 24px;
+        background: var(--gold);
+        opacity: 0.5;
+      }
+      .ey-txt {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(30px, 5vw, 52px);
+        font-weight: 700;
+        line-height: 1.07;
+        color: var(--text);
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .hdr-sub {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-top: 10px;
+      }
+
+      /* TECHNIQUE PANEL */
+      .tech-panel {
+        background: var(--card);
+        border: 1px solid var(--border-bright);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 24px 0 12px;
+        animation: up 0.7s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .tech-panel-title {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 16px;
+      }
+      .tech-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      @media (max-width: 560px) {
+        .tech-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .ti {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 11px 13px;
+        border-radius: 9px;
+        border: 1px solid;
+      }
+      .ti-name {
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+      .ti-desc {
+        font-size: 11px;
+        color: var(--soft);
+        line-height: 1.5;
+      }
+      .t-gold {
+        border-color: rgba(245, 200, 66, 0.2);
+        background: var(--gold-bg);
+        color: var(--gold);
+      }
+      .t-teal {
+        border-color: rgba(61, 214, 192, 0.2);
+        background: var(--teal-bg);
+        color: var(--teal);
+      }
+      .t-rose {
+        border-color: rgba(240, 96, 128, 0.2);
+        background: var(--rose-bg);
+        color: var(--rose);
+      }
+      .t-purple {
+        border-color: rgba(176, 122, 245, 0.2);
+        background: var(--purple-bg);
+        color: var(--purple);
+      }
+      .t-green {
+        border-color: rgba(62, 207, 114, 0.2);
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .t-pink {
+        border-color: rgba(240, 122, 176, 0.2);
+        background: var(--pink-bg);
+        color: var(--pink);
+      }
+      .t-sky {
+        border-color: rgba(91, 168, 245, 0.2);
+        background: var(--sky-bg);
+        color: var(--sky);
+      }
+      .t-indigo {
+        border-color: rgba(128, 152, 245, 0.2);
+        background: var(--indigo-bg);
+        color: var(--indigo);
+      }
+
+      /* LEGEND */
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 32px;
+        animation: up 0.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .leg {
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 20px;
+        border: 1px solid;
+      }
+      .l-gold {
+        color: var(--gold);
+        border-color: rgba(245, 200, 66, 0.3);
+        background: var(--gold-bg);
+      }
+      .l-teal {
+        color: var(--teal);
+        border-color: rgba(61, 214, 192, 0.3);
+        background: var(--teal-bg);
+      }
+      .l-rose {
+        color: var(--rose);
+        border-color: rgba(240, 96, 128, 0.3);
+        background: var(--rose-bg);
+      }
+      .l-purple {
+        color: var(--purple);
+        border-color: rgba(176, 122, 245, 0.3);
+        background: var(--purple-bg);
+      }
+      .l-green {
+        color: var(--green);
+        border-color: rgba(62, 207, 114, 0.3);
+        background: var(--green-bg);
+      }
+      .l-pink {
+        color: var(--pink);
+        border-color: rgba(240, 122, 176, 0.3);
+        background: var(--pink-bg);
+      }
+      .l-sky {
+        color: var(--sky);
+        border-color: rgba(91, 168, 245, 0.3);
+        background: var(--sky-bg);
+      }
+      .l-indigo {
+        color: var(--indigo);
+        border-color: rgba(128, 152, 245, 0.3);
+        background: var(--indigo-bg);
+      }
+
+      /* SAY vs WRITE */
+      .svw-banner {
+        background: var(--card);
+        border: 1px solid var(--border-bright);
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin-bottom: 32px;
+        animation: up 0.6s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .svw-title {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 14px;
+      }
+      .svw-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 560px) {
+        .svw-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .svw-col {
+        border-radius: 10px;
+        padding: 14px 16px;
+        border: 1px solid;
+      }
+      .svw-say {
+        background: rgba(62, 207, 114, 0.06);
+        border-color: rgba(62, 207, 114, 0.25);
+      }
+      .svw-write {
+        background: rgba(91, 168, 245, 0.06);
+        border-color: rgba(91, 168, 245, 0.25);
+      }
+      .svw-head {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .svw-say .svw-head {
+        color: var(--green);
+      }
+      .svw-write .svw-head {
+        color: var(--sky);
+      }
+      .svw-item {
+        font-size: 12.5px;
+        color: var(--soft);
+        line-height: 1.65;
+        margin-bottom: 4px;
+        display: flex;
+        gap: 7px;
+      }
+      .svw-item::before {
+        content: "→";
+        flex-shrink: 0;
+        opacity: 0.5;
+      }
+
+      /* PROGRESS NAV */
+      .pnav {
+        display: flex;
+        gap: 3px;
+        margin-bottom: 36px;
+        animation: up 0.5s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .pd {
+        flex: 1;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--border);
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+      }
+      .pd::after {
+        content: attr(data-n);
+        position: absolute;
+        top: 9px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 8.5px;
+        color: var(--muted);
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+      .pd:hover::after {
+        opacity: 1;
+      }
+      .pd:hover {
+        background: rgba(245, 200, 66, 0.4);
+        transform: scaleY(2.5);
+      }
+      .pd.lit {
+        background: var(--gold);
+      }
+
+      /* CARD */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 10px;
+        overflow: hidden;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s,
+          transform 0.2s;
+        animation: up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .card:hover {
+        border-color: var(--border-bright);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+      }
+      .card.open {
+        border-color: rgba(245, 200, 66, 0.3);
+        box-shadow: 0 20px 56px rgba(0, 0, 0, 0.7);
+      }
+      .strip {
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          var(--gold) 50%,
+          var(--rose) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .card.open .strip {
+        opacity: 1;
+      }
+      .chead {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 22px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .ptag {
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+        background: var(--gold-bg);
+        border: 1px solid rgba(245, 200, 66, 0.25);
+        padding: 5px 10px;
+        border-radius: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .ptag.new-ep {
+        color: var(--green);
+        background: var(--green-bg);
+        border-color: rgba(62, 207, 114, 0.3);
+      }
+      .htext {
+        flex: 1;
+      }
+      .ctitle {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.3;
+        margin-bottom: 4px;
+      }
+      .hchip {
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--rose);
+        background: var(--rose-bg);
+        border: 1px solid rgba(240, 96, 128, 0.2);
+        padding: 3px 9px;
+        border-radius: 20px;
+        display: inline-block;
+      }
+      .tbtn {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1px solid var(--border-bright);
+        background: transparent;
+        color: var(--muted);
+        font-size: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        flex-shrink: 0;
+      }
+      .card.open .tbtn {
+        background: var(--gold-bg);
+        border-color: rgba(245, 200, 66, 0.35);
+        color: var(--gold);
+        transform: rotate(45deg);
+      }
+      .cbody {
+        display: none;
+        padding: 0 22px 26px;
+        border-top: 1px solid var(--border);
+      }
+      .card.open .cbody {
+        display: block;
+        animation: bodyIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      @keyframes bodyIn {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .inner {
+        padding-top: 20px;
+      }
+
+      /* SECTION LABEL */
+      .sl {
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .sl::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      /* HOOK */
+      .hook-b {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        font-style: italic;
+        color: var(--gold);
+        line-height: 1.4;
+        padding: 15px 18px;
+        border-left: 3px solid var(--gold);
+        background: var(--gold-bg);
+        border-radius: 0 9px 9px 0;
+        margin-bottom: 20px;
+      }
+
+      /* SCRIPT */
+      .script-b {
+        background: var(--card2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px 22px;
+        margin-bottom: 18px;
+      }
+      .ln {
+        display: block;
+        font-size: 14.5px;
+        line-height: 1.8;
+        color: var(--soft);
+        padding: 1px 0;
+      }
+      .gap {
+        display: block;
+        height: 12px;
+      }
+      .pause-ln {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--rose);
+        letter-spacing: 0.5px;
+        padding: 9px 0 7px;
+      }
+      .mirror-ln {
+        display: block;
+        font-size: 14.5px;
+        font-style: italic;
+        color: var(--purple);
+        line-height: 1.75;
+        padding: 10px 14px;
+        margin: 5px 0;
+        border-left: 2px solid rgba(176, 122, 245, 0.4);
+        background: var(--purple-bg);
+        border-radius: 0 7px 7px 0;
+      }
+      .callback-ln {
+        display: block;
+        font-size: 14.5px;
+        color: var(--green);
+        line-height: 1.75;
+        padding: 10px 14px;
+        margin: 5px 0;
+        border-left: 2px solid rgba(62, 207, 114, 0.4);
+        background: var(--green-bg);
+        border-radius: 0 7px 7px 0;
+      }
+      .false-res {
+        display: block;
+        font-size: 14.5px;
+        font-style: italic;
+        color: #b0bcd0;
+        line-height: 1.8;
+        padding: 2px 0;
+      }
+      .three-ln {
+        display: block;
+        font-size: 14.5px;
+        line-height: 1.8;
+        color: var(--soft);
+        padding: 2px 0 2px 13px;
+        border-left: 2px solid rgba(128, 152, 245, 0.4);
+      }
+      .but {
+        color: var(--gold);
+        font-weight: 700;
+      }
+      .then {
+        color: var(--teal);
+        font-weight: 700;
+      }
+      .so {
+        color: var(--teal);
+        font-weight: 700;
+      }
+      .da {
+        color: var(--pink);
+        font-weight: 700;
+      }
+
+      /* DELIVERY NOTE */
+      .dnote {
+        margin-top: 13px;
+        padding-top: 11px;
+        border-top: 1px solid var(--border);
+        font-size: 11px;
+        color: var(--muted);
+        font-style: italic;
+        line-height: 1.6;
+      }
+      .dnote b {
+        color: var(--gold);
+        font-style: normal;
+        font-weight: 600;
+      }
+
+      /* TWO COL */
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      @media (max-width: 580px) {
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* INFO BLOCKS */
+      .blk {
+        border-radius: 10px;
+        padding: 13px 15px;
+        font-size: 13px;
+        line-height: 1.7;
+        border: 1px solid;
+      }
+      .blk .bi {
+        font-size: 14px;
+        display: block;
+        margin-bottom: 5px;
+      }
+      .blk-gold {
+        color: #e8c84a;
+        background: var(--gold-bg);
+        border-color: rgba(245, 200, 66, 0.22);
+      }
+      .blk-sky {
+        color: #7bbef8;
+        background: var(--sky-bg);
+        border-color: rgba(91, 168, 245, 0.22);
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .blk-teal {
+        color: #5ee0cc;
+        background: var(--teal-bg);
+        border-color: rgba(61, 214, 192, 0.22);
+        margin-bottom: 18px;
+      }
+      .blk-amber {
+        color: #e8c84a;
+        background: var(--gold-bg);
+        border-color: rgba(245, 200, 66, 0.18);
+        margin-bottom: 18px;
+      }
+      .blk-amber strong {
+        display: block;
+        font-size: 8.5px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+        opacity: 0.6;
+      }
+
+      /* BADGES */
+      .say-badge {
+        display: inline-block;
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 4px;
+        margin-bottom: 6px;
+        color: var(--green);
+        background: var(--green-bg);
+        border: 1px solid rgba(62, 207, 114, 0.3);
+      }
+      .write-badge {
+        display: inline-block;
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 4px;
+        margin-bottom: 6px;
+        color: var(--sky);
+        background: var(--sky-bg);
+        border: 1px solid rgba(91, 168, 245, 0.3);
+      }
+
+      /* CAPTION */
+      .cap-wrap {
+        background: var(--card2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .cap-top {
+        padding: 15px 17px;
+        border-bottom: 1px solid var(--border);
+      }
+      .cap-txt {
+        font-size: 13px;
+        line-height: 1.85;
+        color: var(--soft);
+        white-space: pre-line;
+      }
+      .tags-row {
+        padding: 11px 17px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .ht {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: var(--sky);
+        background: var(--sky-bg);
+        border: 1px solid rgba(91, 168, 245, 0.18);
+        padding: 3px 10px;
+        border-radius: 20px;
+      }
+
+      /* BUTTONS */
+      .btn-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "Outfit", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: 1px solid;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .btn-cap {
+        color: var(--gold);
+        border-color: rgba(245, 200, 66, 0.3);
+      }
+      .btn-cap:hover {
+        background: var(--gold-bg);
+        border-color: rgba(245, 200, 66, 0.5);
+      }
+      .btn-scr {
+        color: var(--rose);
+        border-color: rgba(240, 96, 128, 0.3);
+      }
+      .btn-scr:hover {
+        background: var(--rose-bg);
+        border-color: rgba(240, 96, 128, 0.5);
+      }
+      .btn.ok {
+        color: var(--green);
+        border-color: rgba(62, 207, 114, 0.35);
+        background: var(--green-bg);
+      }
+
+      /* FOOTER */
+      .footer {
+        background: var(--card);
+        border: 1px solid var(--border-bright);
+        border-radius: 14px;
+        padding: 28px;
+        margin-top: 24px;
+        animation: up 0.5s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .footer h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--gold);
+        margin-bottom: 16px;
+      }
+      .tgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 540px) {
+        .tgrid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .tip {
+        display: flex;
+        gap: 9px;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .tip-i {
+        flex-shrink: 0;
+      }
+
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blob1"></div>
+    <div class="blob2"></div>
+    <div class="wrap">
+      <div class="hdr">
+        <div class="eyebrow">
+          <div class="ey-line"></div>
+          <div class="ey-txt">10-Part TikTok Series + Bonus</div>
+        </div>
+        <h1>Anxiety <em>Silently</em><br />Destroying Your Life</h1>
+        <div class="hdr-sub">
+          Pure talking-head · Human voice · Nigerian-rooted · 8 script
+          techniques · Booking CTAs on Parts 3, 6, 9 &amp; 10
+        </div>
+      </div>
+
+      <div class="tech-panel">
+        <div class="tech-panel-title">
+          🎬 8 Script Techniques In Every Video
+        </div>
+        <div class="tech-grid">
+          <div class="ti t-gold">
+            <span class="ti-name">But / So</span
+            ><span class="ti-desc"
+              >Gear shift — changes direction so the viewer can't predict what's
+              next and can't leave</span
+            >
+          </div>
+          <div class="ti t-teal">
+            <span class="ti-name">Then</span
+            ><span class="ti-desc"
+              >Escalation — pulls the viewer one step deeper with each
+              line</span
+            >
+          </div>
+          <div class="ti t-rose">
+            <span class="ti-name">Pause Beat</span
+            ><span class="ti-desc"
+              >Stop talking mid-script, hold camera 1–2 seconds — silence lands
+              harder than words</span
+            >
+          </div>
+          <div class="ti t-purple">
+            <span class="ti-name">Mirror Line</span
+            ><span class="ti-desc"
+              >So specific the viewer thinks "how does this person know me" —
+              direct eye contact here</span
+            >
+          </div>
+          <div class="ti t-green">
+            <span class="ti-name">Callback</span
+            ><span class="ti-desc"
+              >Ending returns to your first words — viewer feels the full circle
+              close without knowing why</span
+            >
+          </div>
+          <div class="ti t-pink">
+            <span class="ti-name">Direct Address</span
+            ><span class="ti-desc"
+              >"Are you…" / "Why is it that you…" — viewer is inside the video
+              before they decide to watch</span
+            >
+          </div>
+          <div class="ti t-sky">
+            <span class="ti-name">False Resolution</span
+            ><span class="ti-desc"
+              >Look briefly relieved — then BUT pulls the rug. Creates emotional
+              whiplash that freezes the scroll</span
+            >
+          </div>
+          <div class="ti t-indigo">
+            <span class="ti-name">Rule of 3 Stacks</span
+            ><span class="ti-desc"
+              >Three short punchy lines build rhythm — the 4th breaks it for
+              maximum impact</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="svw-banner">
+        <div class="svw-title">
+          🎙️ What to Say On Camera vs What to Write in the Caption
+        </div>
+        <div class="svw-grid">
+          <div class="svw-col svw-say">
+            <div class="svw-head">🟢 Say On Camera</div>
+            <div class="svw-item">Your full script — every word of it</div>
+            <div class="svw-item">
+              The series tease: "Part 2 drops soon — and it's about…"
+            </div>
+            <div class="svw-item">
+              The follow CTA: "Follow me so you don't miss it"
+            </div>
+            <div class="svw-item">
+              The booking CTA on Parts 3, 6, 9, 10: "Link in my bio…"
+            </div>
+            <div class="svw-item">
+              The save CTA: "Save this before you scroll past"
+            </div>
+            <div class="svw-item">
+              The engagement question: "Drop a comment and tell me…"
+            </div>
+          </div>
+          <div class="svw-col svw-write">
+            <div class="svw-head">🔵 Write in Caption Only</div>
+            <div class="svw-item">The hashtags — never say these out loud</div>
+            <div class="svw-item">
+              The series label: "Part X of 10 | Series name"
+            </div>
+            <div class="svw-item">
+              The repost/tag prompt: "📌 Tag someone who…"
+            </div>
+            <div class="svw-item">
+              The link reminder: "👆 link in bio" — backs up what you said on
+              camera
+            </div>
+            <div class="svw-item">
+              A one-line summary of the video for people who read before
+              watching
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="leg l-gold">● But / So</span>
+        <span class="leg l-teal">● Then</span>
+        <span class="leg l-rose">● Pause</span>
+        <span class="leg l-purple">● Mirror</span>
+        <span class="leg l-green">● Callback</span>
+        <span class="leg l-pink">● Direct Address</span>
+        <span class="leg l-sky">● False Resolution</span>
+        <span class="leg l-indigo">● Rule of 3</span>
+      </div>
+
+      <div class="pnav" id="pnav"></div>
+      <div id="cards"></div>
+
+      <div class="footer">
+        <h3>🎙️ Camera Delivery Rules</h3>
+        <div class="tgrid">
+          <div class="tip">
+            <span class="tip-i">⏸️</span
+            ><span
+              ><strong style="color: var(--text)">Pauses are silent.</strong>
+              Stop. Hold the camera. 1–2 seconds. Silence is louder than any
+              word.</span
+            >
+          </div>
+          <div class="tip">
+            <span class="tip-i">🎯</span
+            ><span
+              ><strong style="color: var(--text)"
+                >Mirror lines need eye contact.</strong
+              >
+              Look into the lens like you're talking to one specific
+              person.</span
+            >
+          </div>
+          <div class="tip">
+            <span class="tip-i">🔄</span
+            ><span
+              ><strong style="color: var(--text)">BUT is a gear shift.</strong>
+              Slow slightly before it, then land it with weight. Never rush
+              through it.</span
+            >
+          </div>
+          <div class="tip">
+            <span class="tip-i">🟢</span
+            ><span
+              ><strong style="color: var(--text)"
+                >Callbacks close the loop.</strong
+              >
+              Return to your first words — the viewer feels it without knowing
+              why.</span
+            >
+          </div>
+          <div class="tip">
+            <span class="tip-i">🗣️</span
+            ><span
+              ><strong style="color: var(--text)">Talk like a friend.</strong>
+              Warm, direct — like someone who loves you enough to say the real
+              thing.</span
+            >
+          </div>
+          <div class="tip">
+            <span class="tip-i">📌</span
+            ><span
+              ><strong style="color: var(--text)"
+                >Say the series tease aloud.</strong
+              >
+              "Part 2 is about…" spoken on camera gets 3x more follows than
+              typed in caption.</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const eps = [
+        {
+          part: "01",
+          isNew: false,
+          title: "Why You Always Remember the Bad and Forget the Good",
+          hook_type: "Direct Address",
+          hook: `"Why is it that you always remember the bad things people say to you — but never the good?"`,
+          script: [
+            {
+              t: "ln",
+              h: `<span class="da">Are you</span> the kind of person who can receive ten compliments in one day —`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `— and one criticism. And by the time you go to sleep, the only thing still playing in your head is that one criticism?`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="da">Why is it</span> that the good words fade so fast. <span class="but">But</span> the bad ones — the careless comment, the thing your partner said in anger, the look someone gave you — those stay?`,
+            },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `You've probably told yourself it's just your personality. That you're too sensitive. That you need to toughen up and learn to let things go.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> it's not your personality.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `It's your brain doing exactly what it was built to do.`,
+            },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `There's something called negativity bias — and every single human brain has it. Your mind holds onto pain, criticism, and threat far more tightly than praise or love. Because for thousands of years, remembering danger kept people alive. Your brain still thinks the bad words are a threat. So it stores them. And replays them. And won't let them go.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> here's what anxiety does on top of that.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `It replays those stored words. At night. In quiet moments. When you're in the middle of something else and you suddenly remember it again.`,
+            },
+            { t: "gap" },
+            { t: "three", h: `The thing your spouse said three months ago.` },
+            {
+              t: "three",
+              h: `The way a parent dismissed you when you needed them.`,
+            },
+            {
+              t: "three",
+              h: `That comment a colleague made like it was nothing.`,
+            },
+            { t: "gap" },
+            { t: "ln", h: `It plays. And plays. And plays.` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> the ten kind things? Gone by morning.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="so">So</span> no — you are not too sensitive. You are not broken. You are not holding grudges on purpose.`,
+            },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `Your brain is just doing its job. The problem is — it was built for survival. Not for peace. And you deserve both.`,
+            },
+          ],
+          note: `"Are you the kind of person who…" — pause after the first line before completing the thought. That half-second gap makes the viewer lean in. The Rule of 3 (spouse, parent, colleague) — say each one slowly with a tiny beat between them. Let each land separately before moving to the next.`,
+          cta_say: `Say on camera: "Save this before you scroll past — and follow me, because Part 2 is about a habit you've been calling kindness your whole life. It's not."`,
+          tease_say: `Say on camera: "Part 2 is coming soon — and it's about the silent habit that looks like love but quietly empties you. Follow so you don't miss it."`,
+          engage_say: `Say on camera: "Drop a comment and tell me — what's one thing someone said to you that you still haven't forgotten? You don't have to carry it alone."`,
+          booking: null,
+          caption: `Why do the bad words stick — and the good ones disappear by morning? 🧠\n\nYou're not too sensitive. Your brain is wired for survival — not peace.\n\nPart 1 of 10 | Anxiety Silently Destroying Your Life\n\nFollow so you don't miss the rest of this series.\n\n📌 What's one thing someone said to you that you still haven't forgotten? Drop it below.`,
+          tags: [
+            "#negativitybias",
+            "#mentalhealth",
+            "#anxiety",
+            "#nigerianmentalhealth",
+            "#relationships",
+            "#selfawareness",
+            "#psychologyfacts",
+            "#tiktokseries",
+            "#emotionalhealth",
+            "#mentalhealthng",
+          ],
+          engage_why: `Confession-style question. When viewers feel seen enough to answer, they stay on your page, explore other videos, and follow. The vulnerability of the question also attracts comments from people supporting each other — which signals high-quality engagement to TikTok's algorithm.`,
+        },
+        {
+          part: "02",
+          isNew: false,
+          title: "People-Pleasing Disguised as Kindness",
+          hook_type: "Direct Address",
+          hook: `"You keep saying yes. But your body keeps saying no."`,
+          script: [
+            { t: "ln", h: `Be honest with me for a second.` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="da">How many times</span> this week did you say yes — and mean no?`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `You agreed to the thing. You cancelled your own plan. You smiled through the discomfort.`,
+            },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `And you told yourself — it's fine. I'm just being a good person. That's what good people do.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> here's what's actually happening underneath that.`,
+            },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `Somewhere inside you, there's a record. Every time you said yes and meant no. Every time you swallowed what you actually felt. Every time you showed up for everyone except yourself.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `In this part of the world, we're taught that saying no is selfishness. That a good person is always available. Always accommodating. Always fine.`,
+            },
+            { t: "gap" },
+            { t: "ln", h: `<span class="so">So</span> you keep saying yes.` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="then">Then</span> you wonder why you're always tired. Why you feel quiet resentment toward people you love. Why kindness has started to feel like a burden.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `It's because what you've been giving isn't kindness.`,
+            },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `It's self-abandonment with a smile on top. And your body has been trying to tell you that every single time you said yes and meant no.`,
+            },
+          ],
+          note: `"How many times this week did you say yes and mean no?" — ask it like a real question. Pause after it. Let them answer silently. That moment of internal honesty is what makes them save the video.`,
+          cta_say: `Say on camera: "Save this. And follow — Part 3 is something your body has been warning you about for months. You've been calling it stress. It's not just stress."`,
+          tease_say: `Say on camera: "Part 3 is about emotional burnout that doesn't feel like burnout — until it breaks you completely. Follow so you're there when it drops."`,
+          engage_say: `Say on camera: "Drop a 🙋 in the comments if you've ever said 'I'm fine' just to avoid the whole conversation."`,
+          booking: null,
+          caption: `You're not a bad person for saying no.\nYou've just been taught that you are. 😶\n\nPeople-pleasing isn't kindness — it's self-abandonment with a smile.\n\nPart 2 of 10 | Anxiety Silently Destroying Your Life\n\nFollow for the full series.\n\n📌 Drop a 🙋 if you've ever said "I'm fine" just to avoid the whole conversation.`,
+          tags: [
+            "#peoplepleasers",
+            "#boundaries",
+            "#nigerianmentalhealth",
+            "#selfworth",
+            "#anxiety",
+            "#mentalhealth",
+            "#emotionalhealth",
+            "#selflove",
+            "#africanstigma",
+            "#tiktokpsychology",
+          ],
+          engage_why: `"Drop a 🙋" is the lowest-effort comment possible — one tap. That makes the barrier to engage almost zero, which floods comments fast and signals TikTok to push the video further.`,
+        },
+        {
+          part: "03",
+          isNew: false,
+          title: "Emotional Burnout You Don't Notice",
+          hook_type: "Shock",
+          hook: `"You slept. You prayed. You rested. Still exhausted. Here's why."`,
+          script: [
+            {
+              t: "ln",
+              h: `Let me describe something — and tell me if this sounds familiar.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `You slept last night. A full night. <span class="but">But</span> you woke up tired.`,
+            },
+            { t: "gap" },
+            { t: "ln", h: `Not physically tired. Something deeper than that.` },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `You prayed about it. You told yourself — today will be different. I just need to push through.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> you pushed through yesterday. And the day before. And the week before that.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `You've been the strong one. The responsible one. The person everyone calls when something goes wrong — and you hold it together for them. Then you go home and hold it together alone. Then you wake up and do it again.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `And nobody — nobody — has ever stopped to ask if you're okay.`,
+            },
+            { t: "gap" },
+            { t: "ln", h: `Not really.` },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `This isn't stress. This is burnout. And burnout doesn't look like falling apart.`,
+            },
+            {
+              t: "ln",
+              h: `It looks like functioning. Perfectly. While running on empty.`,
+            },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `Those signals your body keeps sending — that's not weakness. That's your mind finally saying what your mouth has been too strong to say. I need help.`,
+            },
+          ],
+          note: `"Not really." — say it quietly, almost to yourself. Two words. Long pause after. That's the line people screenshot and send to someone they love.`,
+          cta_say: `Say on camera: "Save this before you call it stress and move on. And follow — Part 4 exposes a trap most hardworking people fall into every single day without knowing."`,
+          tease_say: `Say on camera: "Part 4 is about staying busy — and why anxiety absolutely loves it. Follow so you catch it."`,
+          engage_say: `Say on camera: "Drop a comment — when was the last time someone actually asked if you were okay? Not just 'how are you' — actually okay?"`,
+          booking: `🗓️ Say on camera: "And if this landed for you — the link in my bio is open. Mentel offers free clarity sessions. One honest conversation can completely change where you go from here. You don't have to keep pushing through alone."`,
+          caption: `You prayed. You rested. You kept going.\nAnd you're still exhausted.\n\nThat's not a spiritual problem. That's burnout — and your mind is asking you to stop. 🔥\n\nPart 3 of 10 | Anxiety Silently Destroying Your Life\n\nFree clarity session → link in bio 👆\n\n📌 Repost this for the person in your life who is always "fine" but never actually rests.`,
+          tags: [
+            "#burnout",
+            "#emotionalexhaustion",
+            "#nigerianmentalhealth",
+            "#mentalhealth",
+            "#anxiety",
+            "#selfcare",
+            "#strongpeople",
+            "#mentalwellnessng",
+            "#tiktokseries",
+            "#mentel",
+          ],
+          engage_why: `"Repost for the person who is always 'fine' but never rests" — shares are TikTok's highest-weight signal. This prompt is designed to trigger them.`,
+        },
+        {
+          part: "04",
+          isNew: false,
+          title: "Avoidance Disguised as Staying Busy",
+          hook_type: "Direct Address",
+          hook: `"Are you productive — or are you hiding?"`,
+          script: [
+            {
+              t: "ln",
+              h: `I want you to think of three things you've been avoiding.`,
+            },
+            { t: "gap" },
+            { t: "ln", h: `Don't say them out loud. Just think of them.` },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            { t: "ln", h: `You know exactly what they are.` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> instead of dealing with them — you stayed busy.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `You cleaned something. Started something new. Replied to old messages. Reorganised things that were already fine.`,
+            },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `And it felt like progress. Like you were doing something. Like you weren't avoiding — just prioritising.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> those three things? They didn't go anywhere.`,
+            },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `They just got louder. And the louder they got, the busier you became — because as long as you're moving, you don't have to face what's actually sitting at the back of your mind.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="so">So</span> it keeps you in motion. <span class="then">Then</span> it's midnight. Everything goes quiet.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `And those three things you were avoiding — they find you. They always find you. Because busyness is not the same as peace.`,
+            },
+          ],
+          note: `"Don't say them out loud, just think of them" — that pause makes the viewer participate. They're now in the video with you, not just watching. The opening and closing "three things" callback is the emotional payoff.`,
+          cta_say: `Say on camera: "Save this if you felt that. Follow — Part 5 is about something building silently in your closest relationships right now."`,
+          tease_say: `Say on camera: "Part 5 is about silent resentment — and you think you've let it go. You haven't. Follow so you're there when it drops."`,
+          engage_say: `Say on camera: "Drop a comment and tell me — what's the one thing you've been avoiding? No judgment here at all."`,
+          booking: null,
+          caption: `You've been busy.\nBut busy doing what — work, or running? 🙈\n\nAvoidance is anxiety's most productive disguise.\n\nPart 4 of 10 | Anxiety Silently Destroying Your Life\n\nFollow to catch every part.\n\n📌 What's the one thing you've been avoiding? Drop it below — no judgment here.`,
+          tags: [
+            "#avoidance",
+            "#anxiety",
+            "#productivity",
+            "#mentalhealth",
+            "#nigerianmentalhealth",
+            "#selfawareness",
+            "#emotionalhealth",
+            "#growthmindset",
+            "#psychologyfacts",
+            "#tiktokpsychology",
+          ],
+          engage_why: `Confession prompts get the most vulnerable, high-quality comments. People are surprisingly honest when they feel genuinely seen. This creates threads between your viewers — community in your comment section.`,
+        },
+        {
+          part: "05",
+          isNew: false,
+          title: "Silent Resentment in Relationships",
+          hook_type: "Empathy",
+          hook: `"You're not angry. You're just full."`,
+          script: [
+            { t: "ln", h: `Something happened. It bothered you.` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> you didn't say anything.`,
+            },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `You told yourself — it's not worth the argument. I'll let it go. I'm the bigger person here.`,
+            },
+            { t: "gap" },
+            { t: "ln", h: `<span class="so">So</span> you let it go.` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="then">Then</span> the next thing happened. And you let that go too.`,
+            },
+            { t: "ln", h: `<span class="then">Then</span> the next one.` },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `In this culture — you know this — expressing that you're hurt can easily look like disrespect. Or weakness. Or being "too much." So we were taught to swallow it. Smile. Keep the peace.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            { t: "ln", h: `But silence isn't forgiveness.` },
+            { t: "gap" },
+            { t: "ln", h: `Silence is storage.` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `And your mind has been storing things for years that have never been said out loud.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="then">Then</span> one day, the wrong person says the wrong thing at the wrong moment — and everything comes out at once. Everyone is confused. They think it's about today.`,
+            },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `But you know exactly when it started. Because you felt it — and said nothing. And it's been full ever since.`,
+            },
+          ],
+          note: `"Silence is storage." — say these as two separate sentences. Pause after each one. This is the quotable line people will screenshot, duet, and share.`,
+          cta_say: `Say on camera: "Save this. Share it with someone who never says how they actually feel. Follow — Part 6 is about what your phone is quietly doing to your sense of self every single day."`,
+          tease_say: `Say on camera: "Part 6 is about social media comparison — and it's not harmless. Follow so you don't miss it."`,
+          engage_say: `Say on camera: "Drop a ❤️ in the comments if nobody ever taught you how to say you're hurt without it turning into a whole fight."`,
+          booking: null,
+          caption: `"It's fine."\n\nBut it's not fine. It's never been fine.\nYou've just been storing it. 😶\n\nSilence isn't always peace — sometimes it's pressure with nowhere to go.\n\nPart 5 of 10 | Anxiety Silently Destroying Your Life\n\nFollow for the rest of the series.\n\n📌 Drop a ❤️ if nobody ever taught you how to say you're hurt without it turning into a whole fight.`,
+          tags: [
+            "#silentresentment",
+            "#relationships",
+            "#nigerianmentalhealth",
+            "#communication",
+            "#emotionalhealth",
+            "#mentalhealth",
+            "#innerpeace",
+            "#africanstigma",
+            "#selfawareness",
+            "#tiktokpsychology",
+          ],
+          engage_why: `"Drop a ❤️ if nobody taught you…" — near-universal Nigerian experience. One tap to respond. Enormous comment volume within the first hour.`,
+        },
+        {
+          part: "06",
+          isNew: false,
+          title: "Comparison on Social Media",
+          hook_type: "Shock",
+          hook: `"Their life isn't better than yours. It's just better photographed."`,
+          script: [
+            {
+              t: "ln",
+              h: `You opened the app to relax. That's how it always starts.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="then">Then</span> ten minutes passed. <span class="then">Then</span> twenty.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `And somewhere in there — without even deciding to — you started doing the maths.`,
+            },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `Your age. Where you are right now. Where they are. Where you thought you'd be by now. That classmate from secondary school. That person from your department. That cousin your auntie keeps mentioning at every family gathering.`,
+            },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `You told yourself — I'm happy for them. Good things for good people. And you meant it. Mostly.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> something shifted quietly inside you.`,
+            },
+            { t: "gap" },
+            { t: "three", h: `Nobody posts their panic attacks.` },
+            {
+              t: "three",
+              h: `Nobody posts the debt, the rejection letters, the relationship that looks perfect in photos and feels empty at home.`,
+            },
+            {
+              t: "three",
+              h: `Nobody posts the nights they cried and didn't know why.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `You are comparing your entire story — every messy, unfinished, behind-the-scenes chapter of it — to the single best moment of someone else's week.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `You opened the app to relax. But you closed it feeling like you're not enough. That's not an accident. That's what the maths does to you.`,
+            },
+          ],
+          note: `"That cousin your auntie keeps mentioning at every family gathering" — let a small smile come through here. It's specific enough that your Nigerian audience will laugh in recognition, then feel the truth land immediately after.`,
+          cta_say: `Say on camera: "Save this and send it to someone you know is hurting in silence. Follow — Part 7 is about the real reason most hardworking people work so hard. And it's not ambition."`,
+          tease_say: `Say on camera: "Part 7 will show you the difference between ambition and fear — and most people don't know which one is driving them. Follow so you don't miss it."`,
+          engage_say: `Say on camera: "Drop a comment — what's the one account that always makes you feel behind when you see it? You don't have to name names, just describe it."`,
+          booking: `🗓️ Say on camera: "And if you've been feeling stuck or behind — like everyone is moving except you — the link in my bio is open. Book a free clarity session with Mentel. Let's talk about where you actually are — not where the app makes you feel you are."`,
+          caption: `You're not behind.\nYou're just looking at the wrong screen. 📱\n\nAnxiety and comparison are a dangerous combination — social media serves it to you daily.\n\nPart 6 of 10 | Anxiety Silently Destroying Your Life\n\nFree clarity session → link in bio 👆\n\n📌 Tag someone who needs to hear that their pace is valid and their story is enough.`,
+          tags: [
+            "#socialmediaanxiety",
+            "#comparison",
+            "#nigerianmentalhealth",
+            "#mentalhealth",
+            "#selfesteem",
+            "#mindset",
+            "#anxiety",
+            "#digitalwellness",
+            "#tiktokseries",
+            "#mentel",
+          ],
+          engage_why: `"Tag someone who needs to hear their pace is valid" — affirmation tags bring in followers who feel seen before they've even watched the video.`,
+        },
+        {
+          part: "07",
+          isNew: false,
+          title: "Fear of Disappointing People",
+          hook_type: "Direct Address",
+          hook: `"You're not hardworking. You're terrified. And there's a difference."`,
+          script: [
+            { t: "ln", h: `I want you to think about why you work so hard.` },
+            { t: "gap" },
+            { t: "ln", h: `Not the answer you give people. The real one.` },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            { t: "ln", h: `For a lot of us — it's not ambition.` },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `It's the fear of what happens if we stop. The fear that your parents will be disappointed. That the relatives who watched you grow up will have something to say. That you'll confirm the thing you've always quietly been afraid people secretly think about you.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="so">So</span> you overcommit. You say yes when you're already past capacity. You take on one more thing — because the idea of someone seeing you as less feels worse than the exhaustion.`,
+            },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `And it works. For a while. You look dependable. Impressive. Together.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> underneath that — you're running.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `And the thing about running from fear is that it never ends. Because fear doesn't have a finish line.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `Ambition has a direction. It moves you toward something.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `Fear just keeps you moving. And you've been moving for so long — you've forgotten what it feels like to work from a place that isn't scared.`,
+            },
+          ],
+          note: `"That the relatives who watched you grow up will have something to say" — deliver with a knowing look. Slight eyebrow raise. Your comments section will fill with "why does this feel personal."`,
+          cta_say: `Say on camera: "Save this if you're working from fear, not freedom. Follow — Part 8 is about the perfectionism trap keeping your best work hidden from the world."`,
+          tease_say: `Say on camera: "Part 8 is about perfectionism — and it's not what most people think it is. Follow so you're there."`,
+          engage_say: `Say on camera: "Drop a 🔥 in the comments if your parents' expectations have ever kept you up at night."`,
+          booking: null,
+          caption: `You're not ambitious.\nYou're afraid of what happens if you stop. 😔\n\nFear of disappointing others is the engine behind so much "hustle" — and it's costing you more than you know.\n\nPart 7 of 10 | Anxiety Silently Destroying Your Life\n\nFollow for the full series.\n\n📌 Drop a 🔥 if your parents' expectations have ever kept you up at night.`,
+          tags: [
+            "#fearofdisappointment",
+            "#anxiety",
+            "#nigerianmentalhealth",
+            "#familypressure",
+            "#hustle",
+            "#mentalhealth",
+            "#selfrespect",
+            "#boundaries",
+            "#africanparents",
+            "#tiktokpsychology",
+          ],
+          engage_why: `"Drop a 🔥 if your parents' expectations have ever kept you up at night" — deeply Nigerian. Packs comments within minutes. Also pulls duets from people who want to share their own story.`,
+        },
+        {
+          part: "08",
+          isNew: false,
+          title: "Perfectionism",
+          hook_type: "Curiosity",
+          hook: `"You're not a perfectionist. Anxiety is just very controlling."`,
+          script: [
+            { t: "ln", h: `Let me ask you something.` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `What is the thing you've been almost ready to do for the last several months?`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `The business. The application. The creative idea you've been working on quietly — because you're not ready to show it to anyone yet.`,
+            },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `You keep telling yourself — I just need it to be better. That's having high standards. That's being responsible.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> here's what I've noticed.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `Every time you get close — something shifts. You find another flaw. Another reason it needs more work. Another version of "not yet."`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `Here's what's actually happening. If you never finish — you can never fail. If you never show it to anyone — no one can reject it. Perfectionism isn't high standards. It's a protection strategy.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `It's anxiety making sure you never have to find out what happens if you try — and it doesn't work.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> staying hidden has its own cost.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `The cost of never knowing. The cost of watching others do the thing you've been preparing to do. The cost of time.`,
+            },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `That thing you've been almost ready to do? It was ready before you think. The only thing that wasn't ready — was the fear.`,
+            },
+          ],
+          note: `"If you never finish — you can never fail." Say these as two slow, separate sentences. Let the first one sit before the second. This is the insight that breaks people open and makes them save immediately.`,
+          cta_say: `Say on camera: "Save this if you've been waiting for the right time. Follow — Part 9 is the one most people are almost too afraid to admit they relate to."`,
+          tease_say: `Say on camera: "Part 9 is about emotional numbness — and most people think it's peace. It's not. Follow so you catch it."`,
+          engage_say: `Say on camera: "Drop a comment — what have you been putting off because it's not ready yet? Let's hold each other accountable right here."`,
+          booking: null,
+          caption: `You're not a perfectionist.\nYou're protecting yourself — and perfectionism is a very convincing disguise. ✏️\n\nThe thing you haven't launched? It was ready before you think.\n\nPart 8 of 10 | Anxiety Silently Destroying Your Life\n\nFollow for every part.\n\n📌 What have you been putting off because it's "not ready yet"? Drop it below — let's hold each other accountable.`,
+          tags: [
+            "#perfectionism",
+            "#anxiety",
+            "#nigerianmentalhealth",
+            "#mentalhealth",
+            "#selfimprovement",
+            "#progressoverperfection",
+            "#mindset",
+            "#emotionalhealth",
+            "#tiktokseries",
+            "#growthmindset",
+          ],
+          engage_why: `Community-building thread. People respond to each other's answers, which multiplies your comment count and total watch time — both major algorithm signals.`,
+        },
+        {
+          part: "09",
+          isNew: false,
+          title: "Emotional Numbness",
+          hook_type: "Shock + Empathy",
+          hook: `"You feel nothing. And honestly — you've started to prefer it."`,
+          script: [
+            {
+              t: "ln",
+              h: `I want to say something that might be hard to admit.`,
+            },
+            { t: "gap" },
+            { t: "ln", h: `You don't feel much anymore.` },
+            { t: "gap" },
+            { t: "ln", h: `Not the way you used to.` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `You remember when excitement felt like something physical. When disappointment actually hurt. When good news landed and you felt it in your whole body.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> now — things happen. And you just continue.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `You told yourself it was maturity. Stability. That you've grown past the big emotional reactions. That this is actually peace.`,
+            },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `But when was the last time something genuinely excited you? When was the last time you cried — and it actually helped? When was the last time you let yourself feel something all the way through?`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="then">Then</span> somewhere along the way — you started to prefer the nothing. Because nothing is quieter than everything.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> this isn't peace. This is what happens when a mind processes too much pain — for too long — with too little support.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `Your brain went numb to protect you. <span class="but">But</span> it was never meant to stay.`,
+            },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `You used to feel things. Deeply. And that person — the one who felt everything — they're not gone. They're just exhausted. And they've been waiting for someone to notice.`,
+            },
+          ],
+          note: `"They're not gone. They're just exhausted." — say this softly, like reassurance. Not a lecture. You are talking to someone who has been invisible to everyone, including themselves. The warmth in your voice here is everything.`,
+          cta_say: `Say on camera: "Save this. Share it with someone who's been 'fine' for too long. Follow — Part 10 is the most important one. It's about what you actually do now."`,
+          tease_say: `Say on camera: "Part 10 is the one that tells you what step one actually looks like. Don't miss it — follow now."`,
+          engage_say: `Say on camera: "Drop a comment — when was the last time you felt something fully? Not performed it. Actually felt it."`,
+          booking: `🗓️ Say on camera: "And if this is where you are right now — going through the motions, feeling nothing, running on empty — the link in my bio is open. Mentel offers free clarity sessions. No pressure. No judgment. Just a real, honest conversation. You've been carrying this long enough."`,
+          caption: `You're not okay. And that's okay to say out loud.\n\nFeeling nothing isn't peace — it's your mind's emergency response to too much, for too long. 🫥\n\nPart 9 of 10 | Anxiety Silently Destroying Your Life\n\nIf you need someone to talk to — link in bio. Mentel is here. 👆\n\n📌 Repost this for someone who has been "fine" for so long they've forgotten what actually fine feels like.`,
+          tags: [
+            "#emotionalnumbness",
+            "#anxiety",
+            "#nigerianmentalhealth",
+            "#mentalhealth",
+            "#emotionalhealing",
+            "#burnout",
+            "#innerwork",
+            "#mentel",
+            "#mentalhealthng",
+            "#tiktokseries",
+          ],
+          engage_why: `Repost prompt triggers shares — the highest-value TikTok signal. This video also generates DMs from people who can't bring themselves to comment publicly, which builds your relationship with your most engaged audience.`,
+        },
+        {
+          part: "10",
+          isNew: false,
+          title: "Awareness & the First Real Step",
+          hook_type: "Callback + Empowerment",
+          hook: `"You watched all 10 parts. You already know why you did."`,
+          script: [
+            { t: "ln", h: `You made it to Part 10.` },
+            { t: "gap" },
+            { t: "ln", h: `And I don't think that's an accident.` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `Something in you — some quiet part that's been trying to get your attention for a while — it brought you here.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `Maybe you've been living inside your own head for years. Maybe you're tired of being the strong one. Maybe you've been feeling empty and couldn't name it — until now. Or maybe you recognised yourself in every single part, and that was uncomfortable in the best possible way.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `We were raised to push through. Fast and pray. Be grateful and keep going. And that strength — it got you here. It's real.`,
+            },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `But here's what nobody told us. Strength was never meant to replace healing. It was meant to carry you toward it.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> for most of us — strength became the substitute. And we've been substituting for a long time.`,
+            },
+            { t: "gap" },
+            { t: "three", h: `You don't need to fix everything at once.` },
+            { t: "three", h: `You don't need to wait until it gets worse.` },
+            {
+              t: "three",
+              h: `You don't need to explain yourself to people who won't understand.`,
+            },
+            { t: "gap" },
+            { t: "ln", h: `You just need to take one honest step.` },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `Something brought you here. That something — that quiet part that's been trying to get your attention — it's been waiting for you to listen. And today, you did.`,
+            },
+          ],
+          note: `After "today, you did" — pause for a full 2 seconds. No rush. Let it sit. Warmth converts here far more than urgency. The silence after the callback is the most powerful moment in this entire series.`,
+          cta_say: `Say on camera: "Save this whole series. Share it with someone carrying something they haven't said out loud. And follow — there is so much more coming."`,
+          tease_say: `Say on camera: "Follow now — the next series goes even deeper. You don't want to come in late."`,
+          engage_say: `Say on camera: "Drop a comment — which part of this series hit you the hardest? Drop the number. I read every single one."`,
+          booking: `🗓️ Say on camera: "And if you're ready to take that one honest step — the link in my bio is open. Mentel offers free clarity sessions. No pressure, no judgment, no script. Just a real conversation about where you are and where you want to be. You've already done the hardest part — you paid attention. Now let's talk."`,
+          caption: `You watched all 10 parts.\nSomething in you was ready. 🙌\n\nAwareness is step one.\nYou don't have to take the next step alone.\n\nFinal Part | Anxiety Silently Destroying Your Life\n\nFree clarity session → link in bio 👆 (Mentel)\n\n📌 Which part of this series hit you the hardest? Drop the number below — I read every single comment.`,
+          tags: [
+            "#mentalhealth",
+            "#anxietyawareness",
+            "#nigerianmentalhealth",
+            "#selfhealing",
+            "#mindset",
+            "#mentel",
+            "#mentalhealthng",
+            "#tiktokseries",
+            "#emotionalwellness",
+            "#firststepcounts",
+          ],
+          engage_why: `"Drop the number" is the easiest comment anyone can make. Generates hundreds of replies, creates community threads, and gives you data on which episode resonated most — so you know what to build next.`,
+        },
+        {
+          part: "BONUS",
+          isNew: true,
+          title: "Why You Keep Worrying Something Bad Will Happen",
+          hook_type: "Direct Address",
+          hook: `"Why do you keep waiting for something to go wrong — even when everything is fine?"`,
+          script: [
+            {
+              t: "ln",
+              h: `<span class="da">Are you</span> someone who can be in a perfectly good moment —`,
+            },
+            { t: "gap" },
+            { t: "ln", h: `— good day, good news, things are going okay —` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `and something in your chest still whispers — this won't last.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="da">Why is it</span> that even when nothing is wrong — your mind finds something to be worried about?`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `Your health. Your finances. Your relationships. Your future. Whether you'll ever be enough. Whether the life you want will actually happen for you. Whether you'll fail. Whether things will fall apart.`,
+            },
+            { t: "gap" },
+            {
+              t: "false-res",
+              h: `You tell yourself — I'm just being realistic. I'm just preparing. Better to expect the worst than to be caught off guard.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="but">But</span> when was the last time that preparation actually helped?`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `When was the last time the worry stopped the bad thing from happening?`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            {
+              t: "mirror",
+              h: `Here's what's actually happening. Your brain learned — somewhere, at some point — that the world isn't fully safe. That good things don't always stay. That being happy without caution is dangerous. So it stays on guard. All the time. Even when there is nothing to guard against.`,
+            },
+            { t: "gap" },
+            { t: "ln", h: `That constant low-level dread? That's not wisdom.` },
+            {
+              t: "ln",
+              h: `That's anxiety running a protection programme that was never supposed to run forever.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="then">Then</span> good things happen. <span class="but">But</span> you can't fully receive them — because part of you is already bracing for when they end.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="then">Then</span> you achieve something. <span class="but">But</span> instead of feeling it — you immediately move to what could still go wrong.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `<span class="then">Then</span> someone loves you. <span class="but">But</span> you're waiting for the moment they change their mind.`,
+            },
+            { t: "gap" },
+            { t: "pause", h: `[ pause ]` },
+            { t: "gap" },
+            { t: "ln", h: `You are not living in the present.` },
+            {
+              t: "ln",
+              h: `You are living in every possible future where something goes wrong.`,
+            },
+            { t: "gap" },
+            {
+              t: "ln",
+              h: `And that is exhausting in a way that is very hard to explain to people who don't feel it.`,
+            },
+            { t: "gap" },
+            {
+              t: "callback",
+              h: `You're not in a perfectly good moment right now — because you're already in the next one. The one where it goes wrong. And anxiety has been sending you there, every single time, before you even get to enjoy where you are.`,
+            },
+          ],
+          note: `The Rule of 3 "Then… But" triplet (good things / achievement / love) is the emotional core. Deliver each pair slowly — "Then… But…" — with a tiny pause between each. By the third one the viewer will feel the weight of living like this. The callback landing on "the one where it goes wrong" should be said quietly, with knowing — not judgment.`,
+          cta_say: `Say on camera: "Save this if this is how your mind works — because you need to hear it again. And follow, because there's a whole series on anxiety and it's going to help you understand yourself in ways nobody ever explained."`,
+          tease_say: `Say on camera: "Follow me — because I have a full 10-part series on anxiety that starts with why you always remember the bad and forget the good. Start from Part 1. It will make sense of a lot."`,
+          engage_say: `Say on camera: "Drop a comment and tell me — what is the thing you worry about most, even when things are going okay? Let's talk about it."`,
+          booking: `🗓️ Say on camera: "And if this is the way your mind has been working for a long time and you're tired of it — the link in my bio is open. Mentel offers free clarity sessions. We can talk about what's actually underneath the worry and where to go from here. Click the link."`,
+          caption: `You're not in the good moment.\nYou're already in the next one — the one where it goes wrong. 😔\n\nAnxiety doesn't let you live where you are.\nAnd that's exhausting in a way most people can't explain.\n\nBonus Part | Anxiety Silently Destroying Your Life\n\nFree clarity session → link in bio 👆 (Mentel)\n\n📌 What's the thing you worry about most — even when everything is fine? Drop it below. You're not alone in this.`,
+          tags: [
+            "#anxiety",
+            "#worrytoomuch",
+            "#nigerianmentalhealth",
+            "#mentalhealth",
+            "#fearoffailure",
+            "#catastrophizing",
+            "#selfawareness",
+            "#tiktokseries",
+            "#mentalhealthng",
+            "#mentel",
+          ],
+          engage_why: `Open-ended worry question creates deeply personal, high-word-count comments — the kind TikTok loves because they signal that your content creates real conversation, not just passive watching. Also positions you as the person who "gets it" before they've even booked.`,
+        },
+      ];
+
+      const nav = document.getElementById("pnav");
+      eps.forEach((_, i) => {
+        const d = document.createElement("div");
+        d.className = "pd";
+        d.setAttribute("data-n", eps[i].part);
+        d.onclick = () =>
+          document
+            .querySelectorAll(".card")
+            [i].scrollIntoView({ behavior: "smooth", block: "start" });
+        nav.appendChild(d);
+      });
+
+      function rl(l) {
+        if (l.t === "gap") return `<span class="gap"></span>`;
+        if (l.t === "pause") return `<span class="pause-ln">${l.h}</span>`;
+        if (l.t === "mirror") return `<span class="mirror-ln">${l.h}</span>`;
+        if (l.t === "callback")
+          return `<span class="callback-ln">${l.h}</span>`;
+        if (l.t === "false-res") return `<span class="false-res">${l.h}</span>`;
+        if (l.t === "three") return `<span class="three-ln">${l.h}</span>`;
+        return `<span class="ln">${l.h}</span>`;
+      }
+
+      eps.forEach((ep, i) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.animationDelay = `${i * 0.045}s`;
+
+        const bookHTML = ep.booking
+          ? `
+          <div class="sl">📅 Booking CTA</div>
+          <div class="blk blk-teal"><span class="bi">🗓️</span><span class="say-badge">Say on camera</span><br>${ep.booking}</div>`
+          : "";
+
+        card.innerHTML = `
+          <div class="strip"></div>
+          <div class="chead" onclick="tog(${i})">
+            <div class="ptag${ep.isNew ? " new-ep" : ""}">Part ${ep.part}</div>
+            <div class="htext">
+              <div class="ctitle">${ep.title}</div>
+              <span class="hchip">⚡ ${ep.hook_type}</span>
+            </div>
+            <button class="tbtn" onclick="tog(${i});event.stopPropagation()">+</button>
+          </div>
+          <div class="cbody"><div class="inner">
+            <div class="sl">⚡ Hook — Your First Words</div>
+            <div class="hook-b">${ep.hook}</div>
+            <div class="sl">📝 Script</div>
+            <div class="script-b">
+              ${ep.script.map(rl).join("")}
+              <div class="dnote">🎤 <b>Delivery note:</b> ${ep.note}</div>
+            </div>
+            <div class="sl">📣 Follow CTA + Tease + Save</div>
+            <div class="blk blk-gold" style="margin-bottom:10px;">
+              <span class="say-badge">Say on camera</span><br>${ep.cta_say}<br><br>
+              <span class="say-badge">Say on camera</span> &nbsp;${ep.tease_say}
+            </div>
+            <div class="sl">💬 Engagement Question</div>
+            <div class="blk blk-amber">
+              <strong>Say on camera — then write a version in the caption</strong>
+              ${ep.engage_say}
+              <div style="margin-top:10px;font-size:12px;color:var(--muted);font-style:italic;">Why this works: ${ep.engage_why}</div>
+            </div>
+            ${bookHTML}
+            <div class="sl">✍️ Caption (Write — Don't Say)</div>
+            <div class="cap-wrap">
+              <div class="cap-top"><div class="cap-txt">${ep.caption}</div></div>
+              <div class="tags-row">${ep.tags.map((t) => `<span class="ht">${t}</span>`).join("")}</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-cap" onclick="cpC(${i},this)">📋 Copy Caption + Tags</button>
+              <button class="btn btn-scr" onclick="cpS(${i},this)">📝 Copy Script</button>
+            </div>
+          </div></div>`;
+        document.getElementById("cards").appendChild(card);
+      });
+
+      function tog(i) {
+        const cards = [...document.querySelectorAll(".card")];
+        const dots = [...document.querySelectorAll(".pd")];
+        const was = cards[i].classList.contains("open");
+        cards.forEach((c) => c.classList.remove("open"));
+        dots.forEach((d) => d.classList.remove("lit"));
+        if (!was) {
+          cards[i].classList.add("open");
+          dots[i].classList.add("lit");
+        }
+      }
+
+      function plain(ep) {
+        return ep.script
+          .map((l) => {
+            if (l.t === "gap") return "";
+            if (l.t === "pause") return `\n${l.h}\n`;
+            return l.h.replace(/<[^>]+>/g, "");
+          })
+          .join("\n");
+      }
+
+      function cpC(i, btn) {
+        const ep = eps[i];
+        navigator.clipboard
+          .writeText(ep.caption + "\n\n" + ep.tags.join(" "))
+          .then(() => {
+            const o = btn.innerHTML;
+            btn.innerHTML = "✅ Copied!";
+            btn.classList.add("ok");
+            setTimeout(() => {
+              btn.innerHTML = o;
+              btn.classList.remove("ok");
+            }, 2200);
+          });
+      }
+
+      function cpS(i, btn) {
+        const ep = eps[i];
+        const t = `HOOK:\n${ep.hook.replace(/["""]/g, "")}\n\nSCRIPT:\n${plain(ep)}\n\nSAY ON CAMERA:\n${ep.cta_say}\n${ep.tease_say}\n${ep.engage_say}${ep.booking ? "\n\nBOOKING CTA:\n" + ep.booking : ""}`;
+        navigator.clipboard.writeText(t).then(() => {
+          const o = btn.innerHTML;
+          btn.innerHTML = "✅ Copied!";
+          btn.classList.add("ok");
+          setTimeout(() => {
+            btn.innerHTML = o;
+            btn.classList.remove("ok");
+          }, 2200);
+        });
+      }
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const idx = [...document.querySelectorAll(".card")].indexOf(
+                e.target,
+              );
+              document
+                .querySelectorAll(".pd")
+                .forEach((d, j) => d.classList.toggle("lit", j <= idx));
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+      document.querySelectorAll(".card").forEach((c) => obs.observe(c));
+    </script>
+  </body>
+</html>
